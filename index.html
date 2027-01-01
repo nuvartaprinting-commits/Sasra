@@ -180,7 +180,7 @@ function buka(tab){document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=e
 document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x.dataset.ke===tab?'page':'false'));document.querySelector('nav').style.setProperty('--i',['catat','tabungan','rencana','beranda','laporan','riwayat','setting'].indexOf(tab));scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(x=>x.onclick=()=>buka(x.dataset.ke));
 $('kosongkan').onclick=e=>{const b=e.target;if(!b.dataset.yakin){b.dataset.yakin=1;b.textContent='Ketuk lagi: transaksi dan tabungan terkumpul dihapus';setTimeout(()=>{delete b.dataset.yakin;b.textContent='Hapus semua transaksi'},4000);return}
-delete b.dataset.yakin;b.textContent='Hapus semua transaksi';data=[];simpanLokal();r.kumpul=0;r.bulan={};r.lokasi={};delete r.akhir;r.item.forEach(x=>{x.t=0;x.ok=false});simpanR();tampil()};
+delete b.dataset.yakin;b.textContent='Hapus semua transaksi';data=[];simpanLokal();r.kumpul=0;r.bulan={};r.lokasi={};delete r.akhir;r.item.forEach(x=>{x.t=0;x.ok=false;delete x.di});simpanR();tampil()};
 let kalBln;
 function kalGambar(){const y=kalBln.getFullYear(),m=kalBln.getMonth(),awal=(new Date(y,m,1).getDay()+6)%7,jumlah=Math.ceil((awal+new Date(y,m+1,0).getDate())/7)*7;
 $('kalJudul').textContent=kalBln.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
@@ -339,17 +339,17 @@ const nm=a=>a==='Tunai'?'Cash':a;
 const gambar=()=>{const a=Object.entries(r.lokasi).filter(([,v])=>v>0),sisa=(r.kumpul||0)-a.reduce((t,[,v])=>t+v,0);
 $('tandaTab').replaceChildren(...a.map(([k,v])=>{const l=lencana(k);l.title=nm(k)+' '+rp(v);return l}));
 $('lokasiTab').replaceChildren(...a.map(([k,v])=>{const w=el('div',null,'item');const h=el('button','Hapus','sampah');h.type='button';h.title='Hapus tanda '+nm(k);
-h.onclick=()=>{if(h.dataset.yakin){delete r.lokasi[k];if(r.akhir&&r.akhir.akun===k)delete r.akhir.akun;return simpanR()}h.dataset.yakin=1;h.textContent='Yakin?';setTimeout(()=>{delete h.dataset.yakin;h.textContent='Hapus'},3000)};
+h.onclick=()=>{if(h.dataset.yakin){delete r.lokasi[k];r.item.forEach(x=>{if(x.di)delete x.di[k]});if(r.akhir&&r.akhir.akun===k)delete r.akhir.akun;return simpanR()}h.dataset.yakin=1;h.textContent='Yakin?';setTimeout(()=>{delete h.dataset.yakin;h.textContent='Hapus'},3000)};
 w.append(lencana(k),el('div','Disimpan di '+nm(k)),el('b',rp(v)),h);return w}));
 if(sisa>0&&a.length){const w=el('div',null,'item');w.append(el('div','Belum ditandai'),el('b',rp(sisa)));$('lokasiTab').append(w)}};
 const simpan=$('simpanTab').onclick;$('simpanTab').onclick=()=>{const lama=r.kumpul,akun=$('tabAkun').value;simpan();const n=r.kumpul-lama;
-if(n>0){r.lokasi[akun]=(r.lokasi[akun]||0)+n;r.akhir.akun=akun;$('pesanRencana').textContent+=' Disimpan di '+nm(akun)+'.';simpanR()}};
-const urung=$('urung').onclick;$('urung').onclick=()=>{const a=r.akhir;if(!a)return;if(a.akun)r.lokasi[a.akun]=Math.max(0,(r.lokasi[a.akun]||0)-a.n);urung();gambar()};
+if(n>0){r.lokasi[akun]=(r.lokasi[akun]||0)+n;r.akhir.akun=akun;const p=r.item.find(v=>v.id===r.akhir.id);if(p){p.di=p.di||{};p.di[akun]=(p.di[akun]||0)+n}$('pesanRencana').textContent+=' Disimpan di '+nm(akun)+'.';simpanR()}};
+const urung=$('urung').onclick;$('urung').onclick=()=>{const a=r.akhir;if(!a)return;if(a.akun){r.lokasi[a.akun]=Math.max(0,(r.lokasi[a.akun]||0)-a.n);const p=r.item.find(v=>v.id===a.id);if(p&&p.di)p.di[a.akun]=Math.max(0,(p.di[a.akun]||0)-a.n)}urung();gambar()};
 const t1=tampil;tampil=function(){t1();gambar()};const t2=tampilR;tampilR=function(){t2();gambar()}}
 {const h=el('button','Nolkan total tabungan');h.type='button';h.id='nolTab';$('lokasiTab').after(h);
 const tulis=()=>{delete h.dataset.yakin;h.textContent='Nolkan total tabungan'};
 h.onclick=()=>{if(!h.dataset.yakin){h.dataset.yakin=1;h.textContent='Ketuk lagi untuk menolkan '+rp(r.kumpul);setTimeout(tulis,4000);return}
-tulis();r.kumpul=0;r.bulan={};r.lokasi={};delete r.akhir;r.item.forEach(x=>{x.t=0;x.ok=false});simpanR();tbGambar();$('urung').hidden=true;$('pesanRencana').textContent='Total tabungan sudah nol.'};
+tulis();r.kumpul=0;r.bulan={};r.lokasi={};delete r.akhir;r.item.forEach(x=>{x.t=0;x.ok=false;delete x.di});simpanR();tbGambar();$('urung').hidden=true;$('pesanRencana').textContent='Total tabungan sudah nol.'};
 const t=tampilR;tampilR=function(){t();h.hidden=!r.kumpul};}
 isiPilihan();tampil();
 </script>
@@ -398,6 +398,9 @@ if(!a.length)return $('rincian').replaceChildren(el('div','Belum ada rencana. Ta
 $('rincian').replaceChildren(baris('Total target',rp(jml(x=>x.n))),baris('Sudah terkumpul',rp(jml(x=>x.t||0))),baris('Masih kurang',rp(jml(kurang))),...a.map(x=>{
 const w=el('div',null,'item'),m=el('div',null,'meter'),i=el('i'),p=x.n?Math.min(100,Math.floor((x.t||0)/x.n*100)):0,k=kurang(x);i.style.width=p+'%';m.append(i);
 w.append(baris(x.u,p+'%'),m,baris('Target',rp(x.n)),baris('Terkumpul',rp(x.t||0)),baris('Kurang',rp(k)),baris('Status',x.ok?'Selesai':k?'Berjalan':'Dana cukup'));
+const di=Object.entries(x.di||{}).filter(([,v])=>v>0),lain=(x.t||0)-di.reduce((t,[,v])=>t+v,0);
+di.forEach(([a,v])=>w.append(baris('Disimpan di '+(a==='Tunai'?'Cash':a),rp(v))));
+if(lain>0)w.append(baris('Tempat simpan belum tercatat',rp(lain)));
 if(k&&!x.ok&&tbNilai)w.append(baris('Perkiraan',Math.ceil(k/tbNilai)+' bulan lagi'));return w}))};
 const b=tampilR;tampilR=function(){b();rinci()};rinci()}
 </script>

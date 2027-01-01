@@ -10,6 +10,21 @@
 <meta name="claude:search" content="Sasra adalah aplikasi pencatatan keuangan berbahasa Indonesia untuk HP. Catat pemasukan dan pengeluaran dalam Rupiah, lihat saldo, laporan bulanan, dan rincian per kategori.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>#tandaTab{display:none}</style>
+<style>.pl{display:flex;gap:14px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px;font-size:.8rem;line-height:1.9}
+.pl>div:last-child{min-width:0;flex:1;overflow-wrap:anywhere}.pl strong{display:block;font-size:.95rem}
+.donat{flex:0 0 74px;height:74px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 76%,#0000 78%),conic-gradient(var(--lime) var(--p),var(--soft) 0);color:var(--ink);font-size:1rem}
+.pl .tempat{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}.tempat span{display:inline-flex;gap:5px;align-items:center}.ikr svg{display:block;width:18px;height:18px;fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.donat{position:relative}.donat b{position:relative}
+.donat.nyala::before{content:'';position:absolute;inset:-3px;border-radius:50%;pointer-events:none;box-shadow:0 0 7px 1px #3fc8ff99;animation:kobar 1.8s ease-in-out infinite alternate}
+@keyframes kobar{from{opacity:.35}to{opacity:1}}
+.pl .baris{display:flex;align-items:center;gap:6px}.api svg{display:block;width:18px;height:18px;filter:drop-shadow(0 0 3px #3fc8ff99)}
+@media(prefers-reduced-motion:reduce){.donat.nyala::before,.api svg{animation:none}}#tbMinggu{grid-template-columns:repeat(4,minmax(0,1fr))}
+#tbMinggu .bulat i{width:52px;margin:0 auto 6px;border:0;color:var(--ink);font-size:.75rem}
+#tbMinggu .bulat span{display:block;overflow-wrap:anywhere;line-height:1.3}#tbMinggu .kosong{grid-column:1/-1}body main section.tb{background:linear-gradient(135deg,#ffffff66,#1b75bc1f);color:var(--ink);border:1px solid #ffffffcc;box-shadow:inset 0 0 0 1px #1b75bc40,0 10px 24px #0a234d1f;backdrop-filter:blur(12px) saturate(1.6);-webkit-backdrop-filter:blur(12px) saturate(1.6)}
+body main section.tb input{background:#ffffff40}
+:root[data-theme=dark] body main section.tb{background:linear-gradient(135deg,#ffffff1a,#1b75bc1f);border-color:#ffffff40}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body main section.tb{background:linear-gradient(135deg,#ffffff1a,#1b75bc1f);border-color:#ffffff40}}</style>
 </head>
 <body>
 <main>
@@ -33,11 +48,11 @@
 </section>
 
 <section data-tab="laporan"><h2>Kategori pengeluaran bulanan</h2><div id="rekap"></div></section>
-<section data-tab="beranda" class="tb"><div class="tbAtas"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff3b10" d="M13 1c1 5 8 7 8 14a9 8 0 01-18 0c0-3 1-6 3-7 0 2 1 3 2 3 0-4 2-8 5-10z"/><path fill="#fff" d="M12 13c2 3 4 4 4 6.500a4 3.500 0 01-8 0c0-2 2-3.500 4-6.500z"/></svg><div><small>Rajin mencatat</small><div><b id="tbHari">0</b> bulan</div></div></div><div id="tbMinggu" class="tbMinggu"></div><small id="tbLabel">Target tabungan bulanan</small><div class="tbAngka"><span><b id="tbDapat">Rp0</b> <span id="tbDari"></span></span><span id="tbPersen"></span></div><div class="tbBar"><i id="tbIsi"></i></div></section>
+<section data-tab="beranda" class="tb"><div class="tbAtas"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff3b10" d="M13 1c1 5 8 7 8 14a9 8 0 01-18 0c0-3 1-6 3-7 0 2 1 3 2 3 0-4 2-8 5-10z"/><path fill="#fff" d="M12 13c2 3 4 4 4 6.500a4 3.500 0 01-8 0c0-2 2-3.500 4-6.500z"/></svg><div><small>Rincian tabunganku</small><div><b id="tbHari">0</b> plan</div></div></div><div id="tbMinggu" class="tbMinggu"></div><small id="tbLabel">Target tabungan bulanan</small><div class="tbAngka"><span><b id="tbDapat">Rp0</b> <span id="tbDari"></span></span><span id="tbPersen"></span></div><div class="tbBar"><i id="tbIsi"></i></div></section>
 <section data-tab="beranda"><h2>Uang disimpan di</h2><div id="saldoAkun"></div></section>
 <section data-tab="catat"><h2>Pindah saldo</h2><div class="row"><select id="dari" aria-label="Dari"></select><select id="ke" aria-label="Ke"></select></div>
 <div class="row"><input id="nominal" inputmode="numeric" placeholder="Jumlah (Rp)" aria-label="Jumlah dipindah"><button id="pindah">Pindahkan</button></div><div id="infoPindah" role="status"></div></section>
-<section data-tab="riwayat"><h2>Riwayat bulan ini</h2><div id="riwayat"></div></section>
+<section data-tab="laporan"><h2>Riwayat bulan ini</h2><div id="riwayat"></div></section>
 <section data-tab="tabungan"><h2>Tabungan</h2><div id="tabInfo"></div><div class="meter"><i id="tabBar"></i></div><div id="lokasiTab"></div>
 <div class="row"><input id="kumpul" inputmode="numeric" placeholder="Dana masuk (Rp)" aria-label="Dana masuk"></div>
 <div class="judulTujuan">Masukkan ke</div><div id="tujuan"></div>
@@ -54,12 +69,12 @@
 <div class="row"><button type="button" id="cadangkan">Cadangkan</button><button type="button" id="pulihkan">Pulihkan</button></div>
 <input type="file" id="berkas" accept=".json,application/json" hidden>
 <div id="infoCadang" role="status"></div></section>
-<section data-tab="rencana"><h2>Rincian plan</h2><div id="rincian"></div></section>
+<section data-tab="tabungan"><h2>Rincian plan</h2><div id="rincian"></div></section>
 <section data-tab="setting" class="barTema"><h2>Tampilan</h2><select id="tema" aria-label="Tema"><option value="">Ikuti HP</option><option value="light">Terang</option><option value="dark">Gelap</option></select></section>
 <section data-tab="setting"><h2>Pasang di HP</h2><button type="button" id="pasang" hidden>Pasang aplikasi</button><div id="infoPasang" role="status">Di Android (Chrome): menu ⋮ lalu “Tambahkan ke layar utama”. Di iPhone (Safari): tombol Bagikan lalu “Tambahkan ke Layar Utama”.</div></section>
 <section data-tab="setting"><h2>Hapus data</h2><button id="kosongkan">Hapus semua transaksi</button></section>
 </main>
-<nav aria-label="Menu"><button data-ke="beranda" aria-label="Beranda" title="Beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><button data-ke="catat" aria-label="Catat" title="Catat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button><button data-ke="tabungan" aria-label="Tabungan" title="Tabungan"><svg viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 011 1v11H5a1 1 0 01-1-1V6a2 2 0 012-2h11v3M16 13h1"/></svg></button><button data-ke="laporan" aria-label="Laporan" title="Laporan"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20V9"/></svg></button><button data-ke="riwayat" aria-label="Riwayat" title="Riwayat"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button><button data-ke="rencana" aria-label="Rincian plan" title="Rincian plan"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8 12h8M8 16h5"/></svg></button><button data-ke="setting" aria-label="Setting" title="Setting"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><i id="lekuk" aria-hidden="true"><svg viewBox="0 0 88 42"><path d="M0 0C16 0 10 42 44 42S72 0 88 0Z"/></svg></i></nav>
+<nav aria-label="Menu"><button data-ke="beranda" aria-label="Beranda" title="Beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><button data-ke="catat" aria-label="Catat" title="Catat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button><button data-ke="tabungan" aria-label="Tabungan" title="Tabungan"><svg viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 011 1v11H5a1 1 0 01-1-1V6a2 2 0 012-2h11v3M16 13h1"/></svg></button><button data-ke="laporan" aria-label="Laporan" title="Laporan"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20V9"/></svg></button><button data-ke="setting" aria-label="Setting" title="Setting"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><i id="lekuk" aria-hidden="true"><svg viewBox="0 0 88 42"><path d="M0 0C16 0 10 42 44 42S72 0 88 0Z"/></svg></i></nav>
 <script src="logos.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -177,10 +192,10 @@ $('bulanan').replaceChildren(tb);
 const dasar2=tampil;tampil=function(){dasar2();bulanan()};
 tampil();tampilR();
 function buka(tab){document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=e.dataset.tab!==tab);
-document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x.dataset.ke===tab?'page':'false'));document.querySelector('nav').style.setProperty('--i',['catat','tabungan','rencana','beranda','laporan','riwayat','setting'].indexOf(tab));scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x.dataset.ke===tab?'page':'false'));document.querySelector('nav').style.setProperty('--i',['catat','tabungan','beranda','laporan','setting'].indexOf(tab));scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(x=>x.onclick=()=>buka(x.dataset.ke));
 $('kosongkan').onclick=e=>{const b=e.target;if(!b.dataset.yakin){b.dataset.yakin=1;b.textContent='Ketuk lagi: transaksi dan tabungan terkumpul dihapus';setTimeout(()=>{delete b.dataset.yakin;b.textContent='Hapus semua transaksi'},4000);return}
-delete b.dataset.yakin;b.textContent='Hapus semua transaksi';data=[];simpanLokal();r.kumpul=0;r.bulan={};r.lokasi={};delete r.akhir;r.item.forEach(x=>{x.t=0;x.ok=false;delete x.di});simpanR();tampil()};
+delete b.dataset.yakin;b.textContent='Hapus semua transaksi';data=[];simpanLokal();r.kumpul=0;r.bulan={};r.lokasi={};delete r.akhir;r.item.forEach(x=>{x.t=0;x.ok=false;delete x.di;delete x.bln});simpanR();tampil()};
 let kalBln;
 function kalGambar(){const y=kalBln.getFullYear(),m=kalBln.getMonth(),awal=(new Date(y,m,1).getDay()+6)%7,jumlah=Math.ceil((awal+new Date(y,m+1,0).getDate())/7)*7;
 $('kalJudul').textContent=kalBln.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
@@ -343,13 +358,13 @@ h.onclick=()=>{if(h.dataset.yakin){delete r.lokasi[k];r.item.forEach(x=>{if(x.di
 w.append(lencana(k),el('div','Disimpan di '+nm(k)),el('b',rp(v)),h);return w}));
 if(sisa>0&&a.length){const w=el('div',null,'item');w.append(el('div','Belum ditandai'),el('b',rp(sisa)));$('lokasiTab').append(w)}};
 const simpan=$('simpanTab').onclick;$('simpanTab').onclick=()=>{const lama=r.kumpul,akun=$('tabAkun').value;simpan();const n=r.kumpul-lama;
-if(n>0){r.lokasi[akun]=(r.lokasi[akun]||0)+n;r.akhir.akun=akun;const p=r.item.find(v=>v.id===r.akhir.id);if(p){p.di=p.di||{};p.di[akun]=(p.di[akun]||0)+n}$('pesanRencana').textContent+=' Disimpan di '+nm(akun)+'.';simpanR()}};
-const urung=$('urung').onclick;$('urung').onclick=()=>{const a=r.akhir;if(!a)return;if(a.akun){r.lokasi[a.akun]=Math.max(0,(r.lokasi[a.akun]||0)-a.n);const p=r.item.find(v=>v.id===a.id);if(p&&p.di)p.di[a.akun]=Math.max(0,(p.di[a.akun]||0)-a.n)}urung();gambar()};
+if(n>0){r.lokasi[akun]=(r.lokasi[akun]||0)+n;r.akhir.akun=akun;const p=r.item.find(v=>v.id===r.akhir.id);if(p){p.di=p.di||{};p.di[akun]=(p.di[akun]||0)+n;p.bln=p.bln||{};p.bln[hari.slice(0,7)]=(p.bln[hari.slice(0,7)]||0)+n}$('pesanRencana').textContent+=' Disimpan di '+nm(akun)+'.';simpanR()}};
+const urung=$('urung').onclick;$('urung').onclick=()=>{const a=r.akhir;if(!a)return;if(a.akun){r.lokasi[a.akun]=Math.max(0,(r.lokasi[a.akun]||0)-a.n);const p=r.item.find(v=>v.id===a.id);if(p&&p.di)p.di[a.akun]=Math.max(0,(p.di[a.akun]||0)-a.n);if(p&&p.bln)p.bln[a.bl]=Math.max(0,(p.bln[a.bl]||0)-a.n)}urung();gambar()};
 const t1=tampil;tampil=function(){t1();gambar()};const t2=tampilR;tampilR=function(){t2();gambar()}}
 {const h=el('button','Nolkan total tabungan');h.type='button';h.id='nolTab';$('lokasiTab').after(h);
 const tulis=()=>{delete h.dataset.yakin;h.textContent='Nolkan total tabungan'};
 h.onclick=()=>{if(!h.dataset.yakin){h.dataset.yakin=1;h.textContent='Ketuk lagi untuk menolkan '+rp(r.kumpul);setTimeout(tulis,4000);return}
-tulis();r.kumpul=0;r.bulan={};r.lokasi={};delete r.akhir;r.item.forEach(x=>{x.t=0;x.ok=false;delete x.di});simpanR();tbGambar();$('urung').hidden=true;$('pesanRencana').textContent='Total tabungan sudah nol.'};
+tulis();r.kumpul=0;r.bulan={};r.lokasi={};delete r.akhir;r.item.forEach(x=>{x.t=0;x.ok=false;delete x.di;delete x.bln});simpanR();tbGambar();$('urung').hidden=true;$('pesanRencana').textContent='Total tabungan sudah nol.'};
 const t=tampilR;tampilR=function(){t();h.hidden=!r.kumpul};}
 isiPilihan();tampil();
 </script>
@@ -393,15 +408,18 @@ const a=tampil;tampil=function(){a();tulis()};const b=tampilR;tampilR=function()
 try{$('tema').value=localStorage.getItem('bukukas-tema')||''}catch(e){}tema($('tema').value);
 $('tema').onchange=()=>{const v=$('tema').value;tema(v);try{localStorage.setItem('bukukas-tema',v)}catch(e){}};
 const baris=(k,v)=>{const w=el('div',null,'kat');w.append(el('span',k),el('b',v));return w};
-const rinci=()=>{const a=r.item,jml=f=>a.reduce((s,x)=>s+f(x),0),kurang=x=>Math.max(0,x.n-(x.t||0));
+const rinci=()=>{const a=r.item;
 if(!a.length)return $('rincian').replaceChildren(el('div','Belum ada rencana. Tambahkan lewat menu Tabungan, tab Rencana.'));
-$('rincian').replaceChildren(baris('Total target',rp(jml(x=>x.n))),baris('Sudah terkumpul',rp(jml(x=>x.t||0))),baris('Masih kurang',rp(jml(kurang))),...a.map(x=>{
-const w=el('div',null,'item'),m=el('div',null,'meter'),i=el('i'),p=x.n?Math.min(100,Math.floor((x.t||0)/x.n*100)):0,k=kurang(x);i.style.width=p+'%';m.append(i);
-w.append(baris(x.u,p+'%'),m,baris('Target',rp(x.n)),baris('Terkumpul',rp(x.t||0)),baris('Kurang',rp(k)),baris('Status',x.ok?'Selesai':k?'Berjalan':'Dana cukup'));
-const di=Object.entries(x.di||{}).filter(([,v])=>v>0),lain=(x.t||0)-di.reduce((t,[,v])=>t+v,0);
-di.forEach(([a,v])=>w.append(baris('Disimpan di '+(a==='Tunai'?'Cash':a),rp(v))));
-if(lain>0)w.append(baris('Tempat simpan belum tercatat',rp(lain)));
-if(k&&!x.ok&&tbNilai)w.append(baris('Perkiraan',Math.ceil(k/tbNilai)+' bulan lagi'));return w}))};
+$('rincian').replaceChildren(...a.map(x=>{const t=x.t||0,p=x.n?Math.min(100,Math.floor(t/x.n*100)):0,k=Math.max(0,x.n-t);
+const w=el('div',null,'pl'),o=el('div',null,'donat'),info=el('div');o.style.setProperty('--p',p+'%');o.append(el('b',p+'%'));if(p)o.classList.add('nyala');
+const api=el('div',null,'baris'),ik=el('span',null,'api');ik.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1b75bc" d="M13 1c1 5 8 7 8 14a9 8 0 01-18 0c0-3 1-6 3-7 0 2 1 3 2 3 0-4 2-8 5-10z"/><path fill="#7fe3ff" d="M12 12c2 3 4 4 4 6.5a4 3.5 0 01-8 0c0-2 2-3.5 4-6.5z"/></svg>';const bulanKe=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),c=new Date(+hari.slice(0,4),+hari.slice(5,7)-1,1),ada=()=>((x.bln||{})[bulanKe(c)]||0)>0;
+if(!ada())c.setMonth(c.getMonth()-1);let st=0;while(ada()){st++;c.setMonth(c.getMonth()-1)}
+if(!st)ik.style.filter='grayscale(1)';api.append(ik,st+' bulan beruntun');
+info.append(el('strong',x.u),api,(()=>{const d=el('div',null,'baris');d.append((()=>{const i=el('span',null,'ikr');i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>';return i})(),'Terkumpul '+rp(t)+' dari '+rp(x.n));return d})());
+const di=Object.entries(x.di||{}).filter(([,v])=>v>0),simpan=el('div',null,'tempat');simpan.append((()=>{const i=el('span',null,'ikr');i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></svg>';return i})());
+if(di.length)di.forEach(([n,v])=>{const l=lencana(n);l.style.cssText+=';width:18px;height:18px;font-size:.55rem';const c=el('span');c.append(l,(n==='Tunai'?'Cash':n)+(di.length>1||v<t?' '+rp(v):''));simpan.append(c)});
+else simpan.append(t?'Tempat simpan belum tercatat':'Belum ada setoran');
+info.append(simpan);w.append(o,info);return w}))};
 const b=tampilR;tampilR=function(){b();rinci()};rinci()}
 </script>
 <script>
@@ -435,8 +453,8 @@ sel.after(w);mq.addEventListener('change',tandai);tandai()}
 ['beranda','Isi saldo dulu','Ketuk Bank, E-wallet, atau Cash di bar biru, lalu isi saldo yang kamu punya sekarang.'],
 ['catat','Catat transaksi','Pilih pengeluaran atau pemasukan, isi jumlah, kategori, tanggal, dan tempat uangnya, lalu simpan.'],
 ['tabungan','Tabungan','Isi dana masuk, target total, target bulanan, dan rencana. Setoran tidak bisa melebihi saldo.'],
-['rencana','Rincian plan','Lihat berapa yang sudah terkumpul dan yang masih kurang untuk tiap rencana.'],
-['laporan','Laporan dan Riwayat','Laporan menampilkan grafik dan rangkuman. Menu Riwayat di sebelahnya menampilkan daftar transaksi.'],
+['tabungan','Rincian plan','Lihat berapa yang sudah terkumpul dan yang masih kurang untuk tiap rencana.'],
+['laporan','Laporan dan Riwayat','Laporan menampilkan grafik dan rangkuman. Daftar transaksi bulan ini juga ada di sini.'],
 ['setting','Setting','Ganti tema dan cadangkan data secara rutin. Panduan ini bisa dibuka lagi dari sini.']];
 const d=el('dialog');d.id='panduan';
 const no=el('small'),judul=el('h2'),isi=el('p'),row=el('div',null,'row'),kiri=el('button'),kanan=el('button');
@@ -483,6 +501,13 @@ navigator.storage?.persist?.().catch(()=>{});
 $('pasang').onclick=async()=>{if(!ajak)return;ajak.prompt();await ajak.userChoice;ajak=null;$('pasang').hidden=true};
 addEventListener('appinstalled',()=>{$('pasang').hidden=true;$('infoPasang').textContent='Aplikasi sudah terpasang.'});
 document.addEventListener('visibilitychange',()=>{const n=new Date();if(!document.hidden&&new Date(n-n.getTimezoneOffset()*60000).toISOString().slice(0,10)!==hari)location.reload()})}
+</script>
+<script>
+{const lama=tbGambar;
+tbGambar=function(){lama();$('tbHari').textContent=r.item.length;
+$('tbMinggu').replaceChildren(...(r.item.length?r.item.map(x=>{const p=x.n?Math.min(100,Math.floor((x.t||0)/x.n*100)):0,w=el('div',null,'bulat'),i=el('i'),b=el('b',p>=100?'✓':p+'%');
+i.style.background='radial-gradient(closest-side,var(--card) 74%,#0000 76%),conic-gradient(var(--lime) '+p+'%,var(--soft) 0)';i.append(b);w.append(i,el('span',x.u));return w}):[el('div','Belum ada rencana.','kosong')]))};
+const t=tampilR;tampilR=function(){t();tbGambar()};tbGambar()}
 </script>
 </body>
 </html>

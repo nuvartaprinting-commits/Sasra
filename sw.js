@@ -1,5 +1,5 @@
 // Naikkan angka versi setiap kali file aplikasi diubah
-const V='bukukas-v3',ISI=['./','index.html','style.css','logos.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const V='bukukas-v19',ISI=['./','index.html','style.css','logos.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(ISI)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bukukas-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url),font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);

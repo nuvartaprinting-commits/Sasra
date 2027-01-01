@@ -232,8 +232,8 @@ nav{padding:0 14px}
 nav button[data-ke=catat]{order:1}nav button[data-ke=tabungan]{order:2}nav button[data-ke=rencana]{order:3}nav button[data-ke=beranda]{order:4}nav button[data-ke=laporan]{order:5}nav button[data-ke=riwayat]{order:6}nav button[data-ke=setting]{order:7}
 nav button svg{width:46px;height:46px;padding:11px}
 nav button[data-ke][aria-current=page] svg{padding:10px}
-nav::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='70'%3E%3Cpath d='M0 0H952C977 0 973 42 1000 42S1023 0 1048 0H2000V70H0Z'/%3E%3C/svg%3E") calc(14px + (var(--w) - 28px)*(var(--i) + .5)/7 - 1000px) 0/2000px 70px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='70'%3E%3Cpath d='M0 0H952C977 0 973 42 1000 42S1023 0 1048 0H2000V70H0Z'/%3E%3C/svg%3E") calc(14px + (var(--w) - 28px)*(var(--i) + .5)/7 - 1000px) 0/2000px 70px no-repeat}
-nav::after{width:96px;left:calc(14px + (var(--w) - 28px)*(var(--i) + .5)/7 - 48px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='44'%3E%3Cpath d='M0 .75C25 .75 21 42 48 42S71 .75 96 .75' fill='none' stroke='%231b75bc' stroke-opacity='.6' stroke-width='1.5'/%3E%3C/svg%3E")}
+nav::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='70'%3E%3Cpath d='M0 0H952C977 0 973 42 1000 42S1023 0 1048 0H2000V70H0Z'/%3E%3C/svg%3E") calc(14px + (var(--w) - 28px)*(var(--i) + .5)/5 - 1000px) 0/2000px 70px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='70'%3E%3Cpath d='M0 0H952C977 0 973 42 1000 42S1023 0 1048 0H2000V70H0Z'/%3E%3C/svg%3E") calc(14px + (var(--w) - 28px)*(var(--i) + .5)/5 - 1000px) 0/2000px 70px no-repeat}
+nav::after{width:96px;left:calc(14px + (var(--w) - 28px)*(var(--i) + .5)/5 - 48px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='44'%3E%3Cpath d='M0 .75C25 .75 21 42 48 42S71 .75 96 .75' fill='none' stroke='%231b75bc' stroke-opacity='.6' stroke-width='1.5'/%3E%3C/svg%3E")}
 #rincian .item{display:block}#rincian .kat{margin-top:4px}
 
 /* kotak pilihan yang muncul: bening */
@@ -287,3 +287,4 @@ section.barTema{background:linear-gradient(150deg,#d8edfc,#a9d4f5);color:#12245a
 .barisKat>button:first-child{flex:1;min-width:0}
 .daftarTurun .barisKat>.buang{flex:none;width:auto;min-width:42px;padding:0 8px;display:grid;place-items:center;color:var(--out);font-size:.8rem}
 .turun .daftarTurun{min-width:min(250px,80vw)}
+

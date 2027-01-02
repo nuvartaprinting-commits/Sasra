@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sasra</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Saras</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#12296b">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="claude:search" content="Sasra adalah aplikasi pencatatan keuangan berbahasa Indonesia untuk HP. Catat pemasukan dan pengeluaran dalam Rupiah, lihat saldo, laporan bulanan, dan rincian per kategori.">
+<meta name="claude:search" content="Saras adalah aplikasi pencatatan keuangan berbahasa Indonesia untuk HP. Catat pemasukan dan pengeluaran dalam Rupiah, lihat saldo, laporan bulanan, dan rincian per kategori.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>#tandaTab{display:none}</style>
@@ -28,7 +29,7 @@ body main section.tb input{background:#ffffff40}
 </head>
 <body>
 <main>
-<header><div class="atas"><h1>Sasra</h1><input type="hidden" id="bulan"><button type="button" id="blnTombol" aria-label="Pilih bulan" aria-expanded="false"></button></div>
+<header><div class="atas"><h1><img src="logo-saras.png" alt="Saras" style="display:block;height:34px;width:auto"></h1><input type="hidden" id="bulan"><button type="button" id="blnTombol" aria-label="Pilih bulan" aria-expanded="false"></button></div>
 <div id="kalB" class="kal" hidden><div class="kalAtas"><button type="button" id="thMundur" aria-label="Tahun sebelumnya">‹</button><b id="thJudul"></b><button type="button" id="thMaju" aria-label="Tahun berikutnya">›</button></div><div id="blnGrid" class="blnGrid"></div></div><div class="duaTotal"><div><div>Saldo total</div><b id="saldo">Rp0</b></div><div><div>Total tabungan</div><b id="totalTab">Rp0</b><div id="tandaTab"></div></div></div>
 <div class="row"><button type="button" id="addBank"></button><button type="button" id="addWallet"></button><button type="button" id="addCash"></button></div>
 <div id="formAkun" hidden><div class="row"><input id="namaAkun" list="saranAkun" placeholder="Nama" aria-label="Nama bank atau e-wallet" maxlength="30"><datalist id="saranAkun"></datalist></div>
@@ -388,7 +389,7 @@ try{const c=JSON.parse(await f.text()),isi=c.isi;if(c.app!=='bukukas'||!isi||!Ob
 const d=JSON.parse(isi.bukukas||'[]');if(!Array.isArray(d)||!d.every(t=>t&&typeof t.tanggal==='string'&&typeof t.jumlah==='number'))throw 0;
 ['bukukas-rencana','bukukas-akun','bukukas-logo'].forEach(k=>{if(k in isi)JSON.parse(isi[k])});
 siap=isi;$('pulihkan').textContent='Ya, ganti data';info('Berisi '+d.length+' transaksi. Data sekarang akan diganti. Ketuk "Ya, ganti data" untuk lanjut.')}
-catch(x){info('File ini bukan cadangan Sasra yang valid.')}};
+catch(x){info('File ini bukan cadangan Saras yang valid.')}};
 terakhir()}
 </script>
 <script>
@@ -449,7 +450,7 @@ sel.after(w);mq.addEventListener('change',tandai);tandai()}
 </script>
 <script>
 {const L=[
-['beranda','Selamat datang di Sasra','Panduan singkat ini menunjukkan cara memakainya. Data disimpan di perangkat ini.'],
+['beranda','Selamat datang di Saras','Panduan singkat ini menunjukkan cara memakainya. Data disimpan di perangkat ini.'],
 ['beranda','Isi saldo dulu','Ketuk Bank, E-wallet, atau Cash di bar biru, lalu isi saldo yang kamu punya sekarang.'],
 ['catat','Catat transaksi','Pilih pengeluaran atau pemasukan, isi jumlah, kategori, tanggal, dan tempat uangnya, lalu simpan.'],
 ['tabungan','Tabungan','Isi dana masuk, target total, target bulanan, dan rencana. Setoran tidak bisa melebihi saldo.'],
